@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MailGuard | Email Spam Detector</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <header class="navbar">
+            <div class="brand">
+                <div class="brand-icon">M</div>
+                <span>MailGuard</span>
+            </div>
+
+            <span class="status">
+                <span class="status-dot"></span>
+                ML System Active
+            </span>
+        </header>
+
+        <main>
+
+            <section class="hero">
+                <span class="eyebrow">AI-POWERED EMAIL SECURITY</span>
+
+                <h1>Detect spam.<br>
+                    <span>Stay protected.</span>
+                </h1>
+
+                <p>
+                    Analyze your email messages using machine learning
+                    and identify unwanted or suspicious content.
+                </p>
+            </section>
+
+            <section class="main-card">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Analyze Email</h2>
+                        <p>Paste your email message below</p>
+                    </div>
+
+                    <span class="ai-badge">AI Detection</span>
+                </div>
+
+                <label for="emailInput">Email Message</label>
+
+                <textarea
+                    id="emailInput"
+                    placeholder="Paste your email content here..."
+                    maxlength="10000"
+                ></textarea>
+
+                <div class="input-footer">
+                    <span>Enter the complete email message</span>
+                    <span id="charCount">0 / 1000</span>
+                </div>
+
+                <button id="checkBtn" onclick="checkSpam()">
+                    <span id="buttonText">Analyze Email</span>
+                    <span id="buttonArrow">→</span>
+                </button>
+
+                <p class="privacy-note">
+                    Your email is analyzed by the ML model.
+                </p>
+
+            </section>
+
+            <!-- Prediction result -->
+
+            <section id="resultCard" class="result-card hidden">
+
+                <div class="result-heading">
+                    <h2>Analysis Result</h2>
+                    <span class="result-label">COMPLETED</span>
+                </div>
+
+                <div id="predictionBanner" class="prediction-banner">
+
+                    <div id="resultIcon" class="result-icon"></div>
+
+                    <div>
+                        <span class="result-small">PREDICTION</span>
+                        <h2 id="predictionText">SPAM</h2>
+                        <p id="predictionDescription"></p>
+                    </div>
+
+                </div>
+
+                <div class="metrics">
+
+                    <div class="metric-box">
+                        <span>Spam Probability</span>
+                        <h2 id="spamProbability">0%</h2>
+                    </div>
+
+                    <div class="metric-box">
+                        <span>Prediction Confidence</span>
+                        <h2 id="confidence">0%</h2>
+                    </div>
+
+                </div>
+
+                <div class="probability-section">
+
+                    <div class="probability-heading">
+                        <span>Spam Probability</span>
+                        <strong id="probabilityLabel">0%</strong>
+                    </div>
+
+                    <div class="progress-track">
+                        <div id="probabilityBar" class="progress-fill"></div>
+                    </div>
+
+                    <div class="progress-labels">
+                        <span>0%</span>
+                        <span>100%</span>
+                    </div>
+
+                </div>
+
+                <div class="email-preview">
+
+                    <h3>Analyzed Email</h3>
+
+                    <p id="analyzedEmail"></p>
+
+                </div>
+
+                <button class="reset-btn" onclick="resetAnalysis()">
+                    Analyze Another Email
+                </button>
+
+            </section>
+
+        </main>
+
+        <footer>
+            <p>MailGuard · Machine Learning Email Spam Detection</p>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

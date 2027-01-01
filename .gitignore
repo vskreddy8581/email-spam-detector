@@ -1,0 +1,13 @@
+venv/
+.venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+.env
+
+# Training datasets
+backend/ml_training/dataset/*.csv
+
+# Intermediate model files
+backend/ml_training/models/X_*.joblib
+backend/ml_training/models/logistic_model.joblib
