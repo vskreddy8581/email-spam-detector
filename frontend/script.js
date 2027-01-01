@@ -1,5 +1,5 @@
 
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = "";
 
 const emailInput = document.getElementById("emailInput");
 const resultCard = document.getElementById("resultCard");
@@ -28,17 +28,13 @@ async function checkSpam() {
     try {
 
         const response = await fetch(`${API_URL}/predict`, {
-
             method: "POST",
-
             headers: {
                 "Content-Type": "application/json"
             },
-
             body: JSON.stringify({
                 email: email
             })
-
         });
 
         const responseData = await response.json();
